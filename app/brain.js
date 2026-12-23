@@ -22,6 +22,10 @@ export function thumb(pic, w) {
 }
 export const credit = pic => 'https://commons.wikimedia.org/wiki/File:' + pic.split('/').pop();
 
+const line = []; let running = 0;
+/** Runs a job when it is its turn, the newest first: what was just opened matters most. */
+const turn = job => new Promise(done => { const next = () => { while (running < 6 && line.length) { running++; const [j, d] = line.pop(); j().then(d).finally(() => { running--; next(); }); } }; line.push([job, done]); next(); });
+
 const pictures = new Map();
 /** Loads a picture, or null when there is none to show. */
 export function picture(pic, w = 250) {
@@ -29,7 +33,9 @@ export function picture(pic, w = 250) {
   const k = w + pic; let p = pictures.get(k);
   if (!p) {
     const load = src => new Promise((yes, no) => { const i = new Image(); i.decoding = 'async'; i.referrerPolicy = 'no-referrer'; i.onload = () => yes(i); i.onerror = no; i.src = src; });
-    p = load(thumb(pic, w)).catch(() => new Promise(r => setTimeout(r, 900 + Math.random() * 1600)).then(() => load(thumb(pic, w)))).catch(() => /\.(svg|tiff?)$/i.test(pic) ? null : load(COMMONS + pic)).catch(() => null); pictures.set(k, p);
+    // A few at a time, and patiently: the picture server says no when it is asked for too much at once.
+    p = turn(async () => { for (const wait of [0, 1500, 5000]) { if (wait) await new Promise(r => setTimeout(r, wait * (1 + Math.random()))); try { return await load(thumb(pic, w)); } catch { } } return null; })
+      .then(i => i || (/\.(svg|tiff?)$/i.test(pic) ? null : load(COMMONS + pic))).catch(() => null).then(i => { if (!i) pictures.delete(k); return i; }); pictures.set(k, p);
   }
   return p;
 }

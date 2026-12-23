@@ -80,6 +80,6 @@ test('300 random goals: more time never removes an idea, and it never overruns',
 
 test('search finds names, other names and typos', () => {
   const s = new Search(names), top = q => names[s.find(q)[0]?.id]?.[0];
-  assert.equal(top('black hole'), 'Black hole'); assert.equal(top('quantm mechanics'), 'Quantum mechanics'); assert.equal(top('photosynthsis'), 'Photosynthesis'); assert.equal(top('WW2'), 'World War II'); assert.equal(top('calcul'), 'Calculus');
+  assert.equal(top('black hole'), 'Black hole'); assert.equal(top('quantm mechanics'), 'Quantum mechanics'); assert.equal(top('photosynthsis'), 'Photosynthesis'); assert.equal(top('genral relativ'), 'General relativity'); assert.equal(top('WW2'), 'World War II'); assert.equal(top('calcul'), 'Calculus');
   const t = performance.now(); for (const q of ['a', 'th', 'neur', 'zzzzqq', 'general theory of relativity']) s.find(q); assert.ok(performance.now() - t < 1500);
 });

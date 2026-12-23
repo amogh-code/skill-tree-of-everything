@@ -1,0 +1,104 @@
+{
+  "title": "Skill Tree of Everything",
+  "words": "Pull roots",
+  "what": [
+    "One tree with 115,000 ideas: pull a leaf and its roots come out.",
+    "A vine of pictures shows what to learn first, in order, in the time you have. It is for anyone who opened something hard and wondered what they missed.",
+    "It covers 17 subjects, from adding numbers to general relativity."
+  ],
+  "pictures": [
+    {
+      "src": "shots/tree.png",
+      "say": "115,000 leaves, one tree"
+    },
+    {
+      "src": "shots/lens.png",
+      "say": "Ideas swell under your hand"
+    },
+    {
+      "src": "shots/vine.png",
+      "say": "Three hours to general relativity"
+    },
+    {
+      "src": "shots/card.png",
+      "say": "One picture, one line"
+    },
+    {
+      "src": "shots/twelve-hours.png",
+      "say": "Twelve hours to calculus"
+    }
+  ],
+  "use": [
+    "Pull any leaf, or type a name.",
+    "Turn the dial to the time you have, and watch ideas sprout or fall.",
+    "Tap the first bloom and climb. Press I know this on anything you know, and its roots drop off."
+  ],
+  "built": [
+    "It read 7 million Wikipedia articles, 37 open textbooks and three months of anonymous reader clicks, then linked each idea to what it needs.",
+    "A small model trained from scratch learned from the textbooks which idea comes first. On seven expert-made tests it had never seen, it picked the real prerequisite over a false one 78 to 94 times out of 100, ahead of a published link-counting method on all seven.",
+    "The planner turns your time into a minimum cut problem, which has one best answer. It was checked against every possible choice on 250 small graphs.",
+    "The hard part was time. Every step of the dial needs its own best route, and all of them are found together in about a tenth of a second.",
+    "Everything runs in the browser, with no server and no AI service. The look comes from palampores, the printed tree of life cloths of India's Coromandel Coast."
+  ],
+  "stack": [
+    {
+      "name": "JavaScript",
+      "why": "runs the planner, search and springs, with no libraries"
+    },
+    {
+      "name": "WebGL",
+      "why": "draws all 115,000 leaves and bends them when you pull"
+    },
+    {
+      "name": "Web Workers",
+      "why": "plan routes without stopping the tree"
+    },
+    {
+      "name": "Python, NumPy and Numba",
+      "why": "read the articles and train the small models"
+    }
+  ],
+  "research": [
+    {
+      "text": "Links between articles already hint at which idea comes first. This is the method the engine is measured against.",
+      "source": "Liang and others, Measuring Prerequisite Relations Among Concepts, 2015",
+      "url": "https://www.cs.cmu.edu/~ark/EMNLP-2015/proceedings/EMNLP/pdf/EMNLP193.pdf"
+    },
+    {
+      "text": "Expert-made pairs from geometry, physics, precalculus and data mining books, used only to test.",
+      "source": "Liang and others, Investigating Active Learning for Concept Prerequisite Learning, 2018",
+      "url": "https://clgiles.ist.psu.edu/pubs/eaai18.pdf"
+    },
+    {
+      "text": "Lecture topics marked with their prerequisites, used only to test.",
+      "source": "Li and others, What Should I Learn First, 2018",
+      "url": "https://arxiv.org/abs/1811.12181"
+    },
+    {
+      "text": "When you turn one dial in a cut problem, the best answers sit inside each other. That is why more time only ever adds ideas.",
+      "source": "Gallo, Grigoriadis and Tarjan, A Fast Parametric Maximum Flow Algorithm, 1989",
+      "url": "https://collaborate.princeton.edu/en/publications/fast-parametric-maximum-flow-algorithm-and-applications/"
+    },
+    {
+      "text": "Many small comparisons can be merged into one ranking. It gives every idea a depth.",
+      "source": "Jiang and others, Statistical Ranking and Combinatorial Hodge Theory, 2008",
+      "url": "https://arxiv.org/abs/0811.1067"
+    },
+    {
+      "text": "Branches together are about as thick as the trunk below them. The tree is drawn by this rule.",
+      "source": "Eloy, Leonardo's Rule, Self-Similarity and Wind-Induced Stresses in Trees, 2011",
+      "url": "https://arxiv.org/abs/1105.2591"
+    }
+  ],
+  "limits": [
+    "Some links are wrong, most often in history and art, where there is no strict order.",
+    "Minutes are a rough guess from article length, enough to get the idea and not to master it.",
+    "About one idea in four has no free picture, and shows a printed motif instead.",
+    "It only knows ideas with an English Wikipedia article."
+  ],
+  "know": [
+    "You never need all of it. Eleven ideas answer almost a third of your whys about black holes.",
+    "Of 115,000 ideas, the one most others lean on is the organic compound: 1,033 need it.",
+    "Add up all the branches of a tree at any height and you get about the thickness of its trunk. Leonardo da Vinci noticed. This tree is drawn that way."
+  ]
+}

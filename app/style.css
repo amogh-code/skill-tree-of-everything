@@ -20,7 +20,7 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-c
 h1{font:400 clamp(58px,min(7.8vw,15vh),140px)/1 var(--big);letter-spacing:-.02em;color:var(--madder);transition:opacity .3s}
 .near h1{opacity:0}
 #whole{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;background:var(--ink);color:var(--cloth);font-weight:700;padding:9px 18px 8px;border-radius:24px}
-#limbs button{position:absolute;left:0;top:0;padding:1px 9px 0;border-radius:20px;background:var(--dye);color:var(--milk);font-weight:700;font-size:14px;line-height:1.5;z-index:2;opacity:0;transition:opacity .5s .9s}
+#limbs button{touch-action:none;position:absolute;left:0;top:0;padding:1px 9px 0;border-radius:20px;background:var(--dye);color:var(--milk);font-weight:700;font-size:14px;line-height:1.5;z-index:2;opacity:0;transition:opacity .5s .9s}
 #limbs button.pale{color:var(--ink)}
 .on #limbs button{opacity:1}
 #limbs button::after{content:"";position:absolute;inset:-8px -2px}
@@ -44,7 +44,7 @@ h1{font:400 clamp(58px,min(7.8vw,15vh),140px)/1 var(--big);letter-spacing:-.02em
 #vine{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #spots{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #route header{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:clamp(12px,2.4vh,26px) clamp(16px,2.6vw,40px);pointer-events:none}
-#goal{font:400 clamp(30px,5vw,68px)/1 var(--big);color:var(--madder);letter-spacing:-.01em;max-width:calc(50vw - 100px);text-wrap:balance}
+#goal{font:400 clamp(30px,5vw,68px)/1.08 var(--big);color:var(--madder);letter-spacing:-.01em;max-width:calc(50vw - 100px);text-wrap:balance}
 #back,#shut{pointer-events:auto;flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--cloth);font-size:19px;line-height:46px;font-weight:700}
 #dial{position:absolute;right:clamp(20px,4vw,64px);bottom:14px;width:min(620px,56vw);touch-action:none;cursor:ew-resize;padding:0 0 6px}
 #dial .read{display:flex;align-items:baseline;gap:14px;justify-content:space-between}
@@ -61,7 +61,7 @@ h1{font:400 clamp(58px,min(7.8vw,15vh),140px)/1 var(--big);letter-spacing:-.02em
 @keyframes pop{from{transform:translate(var(--fx),var(--fy)) scale(.15)}}
 #card::backdrop{background:rgb(246 207 200/.86)}
 .bloom canvas{width:100%;display:block}
-#name{font:400 clamp(28px,3.7vw,50px)/1.05 var(--big);color:var(--madder);overflow-wrap:anywhere;padding-right:34px}
+#name{font:400 clamp(28px,3.7vw,50px)/1.14 var(--big);color:var(--madder);overflow-wrap:anywhere;padding-right:34px}
 #line{font-size:18px;line-height:1.42;margin:12px 0 20px;min-height:4.3em}
 .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .acts button{height:48px;border-radius:26px;font-weight:700;padding:3px 20px 0;box-shadow:inset 0 0 0 2.5px var(--ink)}

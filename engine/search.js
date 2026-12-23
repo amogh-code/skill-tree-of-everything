@@ -33,11 +33,11 @@ export class Search {
     return [...best.values()].sort((a, b) => b.score - a.score).slice(0, most).map(({ id, via }) => ({ id, via }));
   }
   #typo(q, offer) {
-    const room = q.length > 7 ? 2 : 1, m = q.length; const row = new Uint8Array(m + 2);
+    const room = q.length > 7 ? 2 : 1, m = q.length;
     for (let k = 0; k < this.keys.length; k++) {
-      const s = this.keys[k]; if (Math.abs(s.length - m) > room || (s[0] !== q[0] && s[1] !== q[1])) continue;
+      const s = this.keys[k]; if (s.length < m - room || (s[0] !== q[0] && s[1] !== q[1])) continue;
       let prev = [], cur = []; for (let j = 0; j <= m; j++) cur[j] = j;
-      let two = null, over = false;
+      let two = null, over = false, least = 9; // the typed part may stop before the name does
       for (let i = 1; i <= s.length && !over; i++) {
         two = prev; prev = cur; cur = [i]; let low = i;
         for (let j = 1; j <= m; j++) {
@@ -45,9 +45,9 @@ export class Search {
           if (i > 1 && j > 1 && s[i - 1] === q[j - 2] && s[i - 2] === q[j - 1]) v = Math.min(v, two[j - 2] + 1);
           cur[j] = v; if (v < low) low = v;
         }
-        over = low > room;
+        if (cur[m] < least) least = cur[m]; over = low > room;
       }
-      if (!over && cur[m] <= room) offer(k, 2.4 - cur[m] * .5);
+      if (least <= room) offer(k, 2.4 - least * .5);
     }
   }
 }

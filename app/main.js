@@ -34,7 +34,10 @@ function hills() {
   c.globalCompositeOperation = 'destination-in'; c.fillRect(0, 0, w, h + 8); ground.w = w; ground.h = h + 20;
 }
 
-const limbBox = $('limbs'); let limb = -1; const limbEls = SUBJECTS.map(([name, dye], s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.style.setProperty('--dye', dye); b.className = [3, 6, 13, 16].includes(s) ? 'pale' : ''; b.addEventListener('click', () => look(limb === s ? -1 : s)); limbBox.append(b); return b; });
+const NAME = { name: true }; let pulled = 0; const limbBox = $('limbs'); let limb = -1; const limbEls = SUBJECTS.map(([name, dye], s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.style.setProperty('--dye', dye); b.className = [3, 6, 13, 16].includes(s) ? 'pale' : ''; 
+  b.addEventListener('click', () => { if (pulled < 7) look(limb === s ? -1 : s); pulled = 0; }); // a press on a name can also be the start of a pull
+  b.addEventListener('pointerdown', e => { const q = hero.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top, id = tree.pick(x, y, 40); pulled = 0; if (id >= 0) { b.setPointerCapture(e.pointerId); grab(id, x, y, NAME); } });
+  limbBox.append(b); return b; });
 /** Names stand outside the crown, in line with their limb. */
 function limbs() {
   const S = tree.base.S, cx = tree.base.x, cy = tree.base.y - .22 * S, spots = tree.mid.map(([x, y], s) => { const a = Math.atan2(y + .55, x); return { s, a }; }).sort((p, q) => p.a - q.a);
@@ -51,7 +54,7 @@ ripeList.then(list => {
   ripe = list.map(([id, name, pic]) => ({ id, name, pic })); hang();
 });
 function hang() {
-  const want = small ? 4 : 6, S = tree.base.S, [ox, oy] = [tree.base.x, tree.base.y], R = small ? 42 : Math.min(54, H * .066); ripeBox.replaceChildren();
+  const want = small ? 4 : 6, S = tree.base.S, [ox, oy] = [tree.base.x, tree.base.y], R = small ? 39 : Math.min(54, H * .066); ripeBox.replaceChildren();
   const pts = ripe.map(r => ({ r, x: world.x[r.id] * S + ox, y: -world.y[r.id] * S + oy }));
   // Under the crown, spread out: that is where fruit hangs, and where thumbs are.
   const slots = [], left = ox - S * 1.12, right = ox + S * 1.16; for (let k = 0; k < want; k++) { const e = (k + .5) / want, t = e < .5 ? e * .86 : 1 - (1 - e) * .86, x = left + (right - left) * t; const px = Math.max(R + 8, Math.min(W - R - 8, x)), low = tree.under(px) ?? oy - S * .6; slots.push({ x: px, y: Math.min(H - floor - R - 30, low + R + (small ? 22 + (k % 2) * R * 2.1 : 16 + (k % 2) * 22)) }); }
@@ -74,9 +77,9 @@ function grab(id, x, y, drop = null) { const [ax, ay] = tree.at(id); held = { id
 const reach = () => Math.min(150, Math.min(W, H) * .24);
 function move(x, y) {
   if (!held) return; held.x = x; held.y = y; const dx = x - held.x0, dy = y - held.y0, f = Math.hypot(dx, dy); held.far = Math.max(held.far, f);
-  const k = held.drop ? .35 : 1; tree.hold.tx = dx * k; tree.hold.ty = dy * k; if (f > reach()) pluck(held.id, x, y);
+  const k = held.drop && held.drop !== NAME ? .35 : 1; if (held.drop === NAME) { pulled = held.far; if (f > 6) label(held.id); } tree.hold.tx = dx * k; tree.hold.ty = dy * k; if (f > reach()) pluck(held.id, x, y);
 }
-function letGo(tap) { if (!held) return; const h = held; held = null; tree.hold.on = false; tree.hold.tx = tree.hold.ty = 0; tag.classList.remove('held'); if (tap && h.far < 7 && performance.now() - h.t < 450) pluck(h.id, h.x, h.y); }
+function letGo(tap) { if (!held) return; const h = held; held = null; tree.hold.on = false; tree.hold.tx = tree.hold.ty = 0; tag.classList.remove('held'); if (h.drop === NAME) label(-1); else if (tap && h.far < 7 && performance.now() - h.t < 450) pluck(h.id, h.x, h.y); }
 
 const T = $('tree'), local = e => { const q = hero.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; }; const fingers = new Map(); let pinch = null;
 T.addEventListener('pointerdown', e => {
@@ -108,7 +111,7 @@ const route = $('route'), dial = $('dial'); const vine = new Vine($('vine'), $('
 let goal = -1, minutes = 180, longest = 1800, stops = [], shownAt = 0, busy = false, again = false, from = null;
 const LOW = 30, toDial = m => Math.log(m / LOW) / Math.log(longest / LOW), fromDial = t => LOW * (longest / LOW) ** t;
 async function start(id, at) {
-  goal = id; from = at; route.hidden = false; route.classList.remove('leaving'); document.documentElement.classList.add('deep'); hero.inert = $('end').inert = true; vine.begun = false; vine.clear(); vine.size(innerWidth, innerHeight); $('goal').textContent = await ask('name', { id }).then(s => s.replace(/ \(.*\)$/, '')); if (goal !== id) return; setHash(); await plan(); $('back').focus({ preventScroll: true });
+  goal = id; from = at; route.hidden = false; route.classList.remove('leaving'); document.documentElement.classList.add('deep'); hero.inert = $('end').inert = true; vine.begun = false; vine.clear(); vine.size(innerWidth, innerHeight); $('goal').textContent = ''; const full = await ask('name', { id }); names.set(id, full); $('goal').textContent = full.replace(/ \(.*\)$/, ''); if (goal !== id) return; setHash(); await plan(); $('back').focus({ preventScroll: true });
 }
 function setHash(push = true) { const h = '#' + encodeURIComponent($('goal').textContent && names.get(goal) || goal) + '/' + (minutes / 60).toFixed(1).replace('.0', ''); if (location.hash !== h) history[push && !location.hash ? 'pushState' : 'replaceState']({ goal }, '', h); }
 const names = new Map();
@@ -182,6 +185,6 @@ function paintStrings(dt) {
   }
   pen.globalAlpha = 1;
   for (const el of limbEls) { el.style.transform = `translate(${el.wx * tree.S + ox}px,${-el.wy * tree.S + oy}px) translate(-50%,-50%)`; }
-  if (held && !held.drop) { const [x, y] = tree.at(held.id); place(x, y - 8); pen.fillStyle = SUBJECTS[world.subject[held.id]][1]; pen.save(); pen.translate(x, y); pen.shadowColor = CLOTH; pen.shadowBlur = 6; motif(pen, world.subject[held.id], 17); pen.restore(); }
+  if (held && (!held.drop || (held.drop === NAME && held.far > 6))) { const [x, y] = tree.at(held.id); place(x, y - 8); pen.fillStyle = SUBJECTS[world.subject[held.id]][1]; pen.save(); pen.translate(x, y); pen.shadowColor = CLOTH; pen.shadowBlur = 6; motif(pen, world.subject[held.id], 17); pen.restore(); }
 }
 addEventListener('resize', fit); document.fonts.ready.then(fit); fit(); requestAnimationFrame(tick); document.documentElement.classList.add('on'); open();
