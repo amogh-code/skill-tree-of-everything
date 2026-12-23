@@ -140,7 +140,7 @@ async function open() { const m = decodeURIComponent(location.hash.slice(1)).mat
 const card = $('card'); let shown = -1;
 async function show(id) {
   shown = id; vine.begun = true; const k = stops.findIndex(s => s.id === id), s = stops[k]; if (!s) return; const b = vine.blooms.get(id);
-  $('name').textContent = s.name.replace(/ \([^)]*\)$/, ''); $('wiki').href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(s.name.replace(/ /g, '_')); $('prev').disabled = !k; $('next').hidden = k === stops.length - 1; $('know').hidden = id === goal; $('line').textContent = '';
+  $('name').textContent = s.name.replace(/ \([^)]*\)$/, ''); readMore(id); $('prev').disabled = !k; $('next').hidden = k === stops.length - 1; $('know').hidden = id === goal; $('line').textContent = '';
   if (!card.open) { card.style.setProperty('--fx', (b ? b.x : innerWidth / 2) - innerWidth / 2 + 'px'); card.style.setProperty('--fy', (b ? b.y : innerHeight / 2) - innerHeight / 2 + 'px'); card.showModal(); } else if (!calm) card.querySelector('.bloom').animate([{ scale: .86 }, { scale: 1 }], { duration: 640, easing: getComputedStyle(card).getPropertyValue('--amogh-spring') || 'ease-out' });
   const g = $('frame').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 720, 720); g.translate(360, 360);
   const paint = (i, pic) => { frame(g, s.subject, 358); g.save(); g.beginPath(); g.arc(0, 0, 358 * WINDOW, 0, 7); g.clip(); if (i) print(g, i, 716 * WINDOW, pic); else motif(g, s.subject, 190); g.restore(); };
@@ -148,6 +148,12 @@ async function show(id) {
   const w = await about(id); if (shown !== id) return; $('line').textContent = w.line || w.say; const pic = w.pic || (b && b.pic) || (await morePictures([s.name])).get(s.name); if (shown !== id || !pic) return; $('photo').hidden = false; $('photo').href = credit(pic);
   const i = await picture(pic, 500); if (i && shown === id) paint(i, pic);
 }
+/** The Ask has a page for some ideas. For the rest, link what this idea rests on, and say so. */
+async function readMore(id) {
+  const a = $('read'); a.hidden = true; const r = await ask('read', { id }).catch(() => null); if (shown !== id) return;
+  a.href = r ? r.url : 'https://www.theask.club/nalanda'; a.textContent = !r || (r.at < 0 && !r.shelf) ? 'Browse The Ask' : r.at === id ? 'Read it on The Ask' : r.at < 0 ? cap(r.shelf) + ' on The Ask' : `Its root on The Ask: ${r.name.replace(/ \([^)]*\)$/, '')}`; a.hidden = false;
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
 const go = d => { const k = stops.findIndex(s => s.id === shown) + d; if (stops[k]) show(stops[k].id); };
 $('next').addEventListener('click', () => go(1)); $('prev').addEventListener('click', () => go(-1)); $('shut').addEventListener('click', () => card.close()); card.addEventListener('click', e => { if (e.target === card) card.close(); });
 card.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowRight') go(1); if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') go(-1); });

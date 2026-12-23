@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import zlib from 'node:zlib';
 import { MinCut } from '../engine/mincut.js'; import { plan, within, wander, CURIOUS } from '../engine/plan.js'; import { order, untangle, waiting } from '../engine/order.js';
-import { readTree, readLinks } from '../engine/graph.js'; import { Route } from '../engine/route.js'; import { Search } from '../engine/search.js';
+import { readTree, readLinks } from '../engine/graph.js'; import { Route } from '../engine/route.js'; import { Search } from '../engine/search.js'; import { Ask } from '../engine/ask.js'; import { SUBJECTS } from '../app/motifs.js';
 
 let seed = 7; const rnd = () => ((seed = Math.imul(seed ^ (seed >>> 15), 2246822519) + 0x9e3779b9 | 0) >>> 0) / 2 ** 32; const int = n => Math.floor(rnd() * n);
 
@@ -82,4 +82,17 @@ test('search finds names, other names and typos', () => {
   const s = new Search(names), top = q => names[s.find(q)[0]?.id]?.[0];
   assert.equal(top('black hole'), 'Black hole'); assert.equal(top('quantm mechanics'), 'Quantum mechanics'); assert.equal(top('photosynthsis'), 'Photosynthesis'); assert.equal(top('genral relativ'), 'General relativity'); assert.equal(top('WW2'), 'World War II'); assert.equal(top('calcul'), 'Calculus');
   const t = performance.now(); for (const q of ['a', 'th', 'neur', 'zzzzqq', 'general theory of relativity']) s.find(q); assert.ok(performance.now() - t < 1500);
+});
+
+test('every idea leads to The Ask: its own page, a firm root, or a shelf', () => {
+  const un = f => { const b = zlib.gunzipSync(fs.readFileSync(new URL('../data/' + f, import.meta.url))); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
+  const t = readTree(un('tree.bin')), l = readLinks(un('links.bin'), t.n, t.links), names = new TextDecoder().decode(un('names.bin')).split('\n').map(x => x.split('\t')[0]), at = n => names.indexOf(n);
+  const data = JSON.parse(fs.readFileSync(new URL('../data/ask.json', import.meta.url), 'utf8')), lib = new Ask(data, l, t.subject), all = data.ideas.flat();
+  assert.equal(new Set(all).size, all.length, 'no idea has two pages'); assert.ok(all.every(i => i >= 0 && i < t.n));
+  assert.deepEqual(lib.find(at('Momentum')), { url: 'https://www.theask.club/nalanda/momentum-as-quantity-of-motion', at: at('Momentum'), shelf: '' });
+  assert.equal(names[lib.find(at('Black hole')).at], 'Mass'); assert.ok(!lib.page.has(at('Flywheel')), 'the machine is not the business idea');
+  const count = { own: 0, root: 0, shelf: 0, home: 0 };
+  for (let i = 0; i < t.n; i++) { const r = lib.find(i); assert.match(r.url, /^https:\/\/www\.theask\.club\/nalanda(\/(domain\/)?[a-z0-9-]+)?$/); count[r.at === i ? 'own' : r.at >= 0 ? 'root' : r.shelf ? 'shelf' : 'home']++; }
+  console.log(count); assert.ok(count.own > 900 && count.root > 30000);
+  SUBJECTS.forEach(([n], s) => { const i = t.subject.findIndex((x, k) => x === s && lib.find(k).at < 0), want = { Maths: 'mathematics', Mind: 'psychology', Economics: 'economics', Philosophy: 'philosophy', Physics: 'physics' }[n]; if (want) assert.equal(lib.find(i).shelf, want); });
 });

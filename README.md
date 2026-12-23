@@ -63,6 +63,7 @@ No build step and no dependencies. The scripts in `pipeline` rebuild the data. T
 ## Sources
 
 - Text, links and names: [Wikipedia](https://en.wikipedia.org), through [wikimedia/structured-wikipedia](https://huggingface.co/datasets/wikimedia/structured-wikipedia), CC BY-SA 4.0
+- Further reading: [The Ask](https://www.theask.club/nalanda). `pipeline/ask.txt` lists its 598 topic pages and the ideas each one explains; run `node pipeline/ask.mjs` after adding to it. An idea without its own page links to the nearest one it rests on, or to its shelf
 - Reader clicks: [Wikipedia clickstream](https://dumps.wikimedia.org/other/clickstream/), CC0
 - Teaching order: [OpenStax](https://openstax.org) textbooks, the CC BY 4.0 editions, and [Metacademy](https://github.com/metacademy/metacademy-content), CC BY-SA 3.0
 - Pictures: [Wikimedia Commons](https://commons.wikimedia.org), loaded live, each linked to its author
