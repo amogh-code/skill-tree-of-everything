@@ -17,7 +17,7 @@ const tree = new Tree($('tree'), world, calm);
 const hero = $('hero'), strings = $('strings'), pen = strings.getContext('2d'); let W = 0, H = 0, small = false, floor = 0;
 
 function fit() {
-  W = hero.clientWidth; H = hero.clientHeight; small = W < 700; floor = 62; // the strip under the hills stays plain
+  W = hero.clientWidth; H = hero.clientHeight; small = W < H * 1.05; hero.classList.toggle('low', H < 480); floor = 62; // the strip under the hills stays plain
   const hill = small ? 58 : 46, S = small ? Math.min(W * 1.03 / 2.62, H * .24) : Math.min(W * .76 / 2.62, (H - floor - hill - 14) / 2.02 * .97), top = small ? Math.max(H * .2, 128) : 14;
   const box = small ? { x: W / 2 - S * 1.31, y: top, w: S * 2.62, h: S * 2.02 } : { x: W - S * 2.62 - W * .035, y: H - floor - hill - S * 2.02, w: S * 2.62, h: S * 2.02 };
   tree.stem = small ? H - floor - hill - top - S * 2.02 : 0; // on a tall screen the trunk is longer
@@ -28,7 +28,7 @@ function fit() {
 /** The scalloped hills a palampore tree stands on, printed once. */
 let ground = null;
 function hills() {
-  const w = small ? W : Math.min(620, W * .5), h = 78, d = strings.d; ground = document.createElement('canvas'); ground.width = w * d; ground.height = (h + 20) * d; const c = ground.getContext('2d'); c.scale(d, d);
+  const w = small ? Math.min(W, 720) : Math.min(620, W * .5), h = 78, d = strings.d; ground = document.createElement('canvas'); ground.width = w * d; ground.height = (h + 20) * d; const c = ground.getContext('2d'); c.scale(d, d);
   const dyes = ['#3C8D3A', '#F2B705', '#B5172B', '#0E8C8C', '#D9337A', '#2B3A9B'], R = 17;
   for (let row = 0; row < 6; row++) { const y = 22 + row * 15; for (let x = (row % 2) * R - R, k = row; x < w + R; x += R * 2, k++) { const t = (x - w / 2) / (w / 2), top = h * (.06 + .84 * t * t) + 8; if (y < top || Math.abs(t) > 1) continue; for (const [r, f] of [[R, INK], [R - 2.5, dyes[(k * 5 + row * 2) % 6]], [R * .5, MILK], [R * .28, INK]]) { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } } }
   c.globalCompositeOperation = 'destination-in'; c.fillRect(0, 0, w, h + 8); ground.w = w; ground.h = h + 20;
@@ -41,7 +41,7 @@ const NAME = { name: true }; let pulled = 0; const limbBox = $('limbs'); let lim
 /** Names stand outside the crown, in line with their limb. */
 function limbs() {
   const S = tree.base.S, cx = tree.base.x, cy = tree.base.y - .22 * S, spots = tree.mid.map(([x, y], s) => { const a = Math.atan2(y + .55, x); return { s, a }; }).sort((p, q) => p.a - q.a);
-  for (const o of spots) { const el = limbEls[o.s], [mx, my] = tree.mid[o.s]; el.style.fontSize = small ? '11px' : ''; o.x = cx + mx * S; o.y = tree.base.y - my * S; o.w = el.offsetWidth / 2 + 3; o.h = el.offsetHeight / 2 + 2; o.hx = o.x; o.hy = o.y; }
+  for (const o of spots) { const el = limbEls[o.s], [mx, my] = tree.mid[o.s];  o.x = cx + mx * S; o.y = tree.base.y - my * S; o.w = el.offsetWidth / 2 + 3; o.h = el.offsetHeight / 2 + 2; o.hx = o.x; o.hy = o.y; }
   for (let r = 0; r < 60; r++) for (const p of spots) { for (const q of spots) if (p !== q) { const dx = p.x - q.x, dy = p.y - q.y, ox = p.w + q.w - Math.abs(dx), oy = p.h + q.h - Math.abs(dy); if (ox > 0 && oy > 0) { if (oy < ox) { const m = oy / 2 * (dy < 0 || (dy === 0 && p.s < q.s) ? -1 : 1); p.y += m; q.y -= m; } else { const m = ox / 2 * (dx < 0 ? -1 : 1); p.x += m; q.x -= m; } } } p.x = Math.max(p.w, Math.min(W - p.w, p.x)); }
   for (const o of spots) { const el = limbEls[o.s]; el.wx = (o.x - tree.base.x) / S; el.wy = -(o.y - tree.base.y) / S; }
 }
@@ -54,7 +54,7 @@ ripeList.then(list => {
   ripe = list.map(([id, name, pic]) => ({ id, name, pic })); hang();
 });
 function hang() {
-  const want = small ? 4 : 6, S = tree.base.S, [ox, oy] = [tree.base.x, tree.base.y], R = small ? 39 : Math.min(54, H * .066); ripeBox.replaceChildren();
+  const want = small || H < 480 ? 4 : 6, S = tree.base.S, [ox, oy] = [tree.base.x, tree.base.y], R = small ? Math.min(60, W * .1) : Math.min(54, H * .066); ripeBox.replaceChildren();
   const pts = ripe.map(r => ({ r, x: world.x[r.id] * S + ox, y: -world.y[r.id] * S + oy }));
   // Under the crown, spread out: that is where fruit hangs, and where thumbs are.
   const slots = [], left = ox - S * 1.12, right = ox + S * 1.16; for (let k = 0; k < want; k++) { const e = (k + .5) / want, t = e < .5 ? e * .86 : 1 - (1 - e) * .86, x = left + (right - left) * t; const px = Math.max(R + 8, Math.min(W - R - 8, x)), low = tree.under(px) ?? oy - S * .6; slots.push({ x: px, y: Math.min(H - floor - R - 30, low + R + (small ? 22 + (k % 2) * R * 2.1 : 16 + (k % 2) * 22)) }); }

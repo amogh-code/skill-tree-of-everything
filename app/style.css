@@ -10,7 +10,7 @@ button,input{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 
-#hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .4s}
+#hero{position:relative;height:100vh;height:100svh;min-height:330px;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .4s}
 .deep #hero{opacity:0}
 #tree,#strings{position:absolute;inset:0;width:100%;height:100%}
 #strings{pointer-events:none}
@@ -79,7 +79,7 @@ details{max-width:640px;border-top:2px solid rgb(246 207 200/.35);padding:13px 0
 now-you-know+details{margin-top:60px}
 summary{cursor:pointer;font-weight:700;font-size:19px}
 details p{margin-top:10px}
-
+.low #find{right:auto;left:22px;top:min(170px,44vh)}.low #limbs button{font-size:10.5px;padding:0 5px;line-height:1.35}.low #ripe span{font-size:11px;padding:1px 6px 0}
 @media(max-width:699px){
   h1{font-size:clamp(50px,17.5vw,84px)}
   #find{width:46vw;top:20px;right:14px}#q{height:44px;font-size:16px;padding:2px 14px 0}
