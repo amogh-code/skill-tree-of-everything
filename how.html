@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How it works: Skill Tree of Everything</title>
+<meta name="description" content="How the Skill Tree of Everything decides what comes first, how it was tested, and what it cannot tell you.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta name="theme-color" content="#F6CFC8">
+<link rel="icon" href="app/icon.svg">
+<link rel="stylesheet" href="start/start.css">
+</head>
+<body class="how">
+<header class="hero top">
+  <a class="back" href="index.html">Back to the start</a>
+  <div>
+  <h1>It keeps asking why.</h1>
+  <p class="lead">Like a curious child. Each answer rests on something else, all the way down.</p>
+  </div>
+  <div class="why" id="why">
+    <figure><canvas data-s="2" width="256" height="256"></canvas>Black hole</figure><i>why?</i>
+    <figure><canvas data-s="1" width="256" height="256"></canvas>Gravitational field</figure><i>why?</i>
+    <figure><canvas data-s="1" width="256" height="256"></canvas>Mass</figure>
+  </div>
+</header>
+<main>
+<section style="background:var(--milk)">
+  <h2>Four steps</h2>
+  <ol class="steps4">
+    <li><svg viewBox="0 0 100 100" aria-hidden="true"><path class="f" d="M22 14h42l14 14v58H22z"/><path d="M64 14v14h14M34 42h32M34 56h32M34 70h18"/><path class="h" d="M52 70h14"/></svg><b>Read</b>7 million Wikipedia articles, and which one readers opened next.</li>
+    <li><svg viewBox="0 0 100 100" aria-hidden="true"><path class="f" d="M50 28C38 18 24 16 10 18v58c14-2 28 0 40 10 12-10 26-12 40-10V18c-14-2-28 0-40 10z"/><path d="M50 28v58"/><path class="h" d="M22 44l8 8 10-14M60 44l8 8 10-14"/></svg><b>Learn</b>37 open textbooks teach it which idea comes before which.</li>
+    <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="f" cx="50" cy="50" r="38"/><path class="h" d="M37 40c0-18 27-17 27-1 0 11-14 11-14 22M50 73v1"/></svg><b>Ask why</b>From your goal, it finds where a curious person would get stuck.</li>
+    <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 66h80"/><path class="g" d="M10 66h44"/><circle class="r" cx="54" cy="66" r="14"/><circle class="f" cx="22" cy="32" r="10"/><circle class="f" cx="46" cy="28" r="10"/><path class="d" d="M62 30a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/></svg><b>Fit</b>It keeps the ideas that leave you stuck least in the hours you have.</li>
+  </ol>
+</section>
+<section style="--hem:#3C8D3A">
+  <h2>Does it know what comes first?</h2>
+  <p class="lead">We showed it one real root and one false one. How often did it pick the real one, out of 100?</p>
+  <div class="bars">
+    <span>Precalculus</span><div style="--v:94.3;--r:86.9" data-n="94"><i></i></div>
+    <span>Geometry</span><div style="--v:93.2;--r:86.6" data-n="93"><i></i></div>
+    <span>Computer courses</span><div style="--v:87.1;--r:75.6" data-n="87"><i></i></div>
+    <span>Physics</span><div style="--v:86.8;--r:83" data-n="87"><i></i></div>
+    <span>Data mining</span><div style="--v:83.7;--r:80.6" data-n="84"><i></i></div>
+    <span>Language and AI lectures</span><div style="--v:80.1;--r:72.9" data-n="80"><i></i></div>
+    <span>Maths courses</span><div style="--v:78.3;--r:74.1" data-n="78"><i></i></div>
+  </div>
+  <p class="key"><i></i>an older published method, on the same pairs. Guessing gives 50.</p>
+</section>
+<section class="two" style="background:var(--milk);--hem:#D9337A">
+  <div><h2>Checked</h2><ul>
+    <li>The order, against seven sets made by experts. It never trained on them.</li>
+    <li>The route planner, against every possible choice on 250 small puzzles.</li>
+  </ul></div>
+  <div class="no"><h2>Not checked, not proven</h2><ul>
+    <li>That people learn faster this way. Nobody has tested that yet.</li>
+    <li>The minutes. They are guesses from article length.</li>
+    <li>History, art and everyday life. The expert sets cover maths, science and computing.</li>
+    <li>We picked the best of five training recipes using those same sets, so expect a little less on new ones.</li>
+  </ul></div>
+</section>
+<section style="background:var(--sun);--hem:#0E8C8C">
+  <h2>What it cannot tell you</h2>
+  <div class="two cant" style="margin-top:10px"><ul>
+    <li>Whether you understood. &ldquo;30 of 100 whys&rdquo; counts questions covered, not what is in your head.</li>
+    <li>The one right path. There are many good ones.</li></ul><ul>
+    <li>How to master it. This gets you the idea. Practice does the rest.</li>
+    <li>Anything without an English Wikipedia article.</li></ul>
+  </div>
+</section>
+<section class="dark" style="--hem:#74C5A2">
+  <h2>Sources</h2>
+  <ul class="src">
+    <li><a href="https://en.wikipedia.org">Wikipedia</a> Words and links on every card, by its writers. CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org">Wikimedia Commons</a> Pictures. Each card links to its author</li>
+    <li><a href="https://dumps.wikimedia.org/other/clickstream/">Wikipedia clickstream</a> Three months of anonymous clicks. CC0</li>
+    <li><a href="https://openstax.org">OpenStax</a> 37 textbooks. CC BY 4.0</li>
+    <li><a href="https://github.com/metacademy/metacademy-content">Metacademy</a> Teaching order in machine learning. CC BY-SA 3.0</li>
+    <li><a href="https://www.theask.club/nalanda">The Ask</a> Further reading</li>
+    <li><a href="https://www.cs.cmu.edu/~ark/EMNLP-2015/proceedings/EMNLP/pdf/EMNLP193.pdf">Liang and others, 2015</a> The older method in the chart</li>
+    <li><a href="https://clgiles.ist.psu.edu/pubs/eaai18.pdf">Liang and others, 2018</a> Four of the expert sets</li>
+    <li><a href="https://arxiv.org/abs/1811.12181">Li and others, 2018</a> The lecture set</li>
+    <li><a href="https://collaborate.princeton.edu/en/publications/fast-parametric-maximum-flow-algorithm-and-applications/">Gallo, Grigoriadis and Tarjan, 1989</a> Why more time only ever adds ideas</li>
+    <li><a href="https://arxiv.org/abs/1105.2591">Eloy, 2011</a> Leonardo&rsquo;s rule, which shapes the branches</li>
+    <li><a href="https://github.com/amogh-code/skill-tree-of-everything">Code and data</a></li>
+  </ul>
+</section>
+</main>
+<footer class="end"><h2>Pull something.</h2><a class="go" href="play.html" data-touch style="display:inline-flex">Open the tree</a></footer>
+<script type="module">
+import { frame, motif } from './app/motifs.js';
+for (const c of document.querySelectorAll('#why canvas')) { const g = c.getContext('2d'); g.translate(128, 128); frame(g, +c.dataset.s, 126); motif(g, +c.dataset.s, 62); }
+</script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

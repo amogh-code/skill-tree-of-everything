@@ -1,6 +1,10 @@
 {
   "title": "Skill Tree of Everything",
   "words": "Pull roots",
+  "line": "Pull a leaf from a tree of 115,000 ideas and see what to learn before it.",
+  "section": "learn",
+  "wow": 3,
+  "play": "play.html",
   "what": [
     "One tree with 115,000 ideas: pull a leaf and its roots come out.",
     "A vine of pictures shows what to learn first, in order, in the time you have. It is for anyone who opened something hard and wondered what they missed.",
@@ -31,7 +35,7 @@
   "use": [
     "Pull any leaf, or type a name.",
     "Turn the dial to the time you have, and watch ideas sprout or fall.",
-    "Tap the first bloom and climb. Press I know this on anything you know, and its roots drop off."
+    "Tap the first bloom and climb. On a phone, swipe between ideas. On a laptop, use the arrow keys."
   ],
   "built": [
     "It read 7 million Wikipedia articles, 37 open textbooks and three months of anonymous reader clicks, then linked each idea to what it needs.",

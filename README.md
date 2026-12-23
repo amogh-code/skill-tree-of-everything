@@ -2,13 +2,15 @@
 
 **Pull a leaf.** Its roots come out: what to learn first, in order, in the time you have.
 
-[Open it](https://amogh-code.github.io/skill-tree-of-everything/)
+[Open it](https://amogh-code.github.io/skill-tree-of-everything/) or read [how it works](https://amogh-code.github.io/skill-tree-of-everything/how.html), with what is checked and what is not
 
 ![A tree with 115,000 leaves in 17 colours, printed like an Indian chintz](shots/tree.png)
 
 One tree, 115,000 ideas, from addition to general relativity. Pull any leaf, or name one, and a vine of pictures grows from the very first idea up to the one you want. Turn the dial from half an hour to 35 hours and ideas sprout or drop off.
 
 There is no AI service behind it and no server. It all runs in your browser.
+
+`index.html` is the start page, `play.html` is the tree, `how.html` is the method. On a laptop: `/` names an idea, the arrow keys walk the tree and climb the vine, Enter pulls and opens, `-` and `+` change the hours, Esc goes back. On a phone: swipe the card to climb, drag it down to put it away. If frames come late, the tree draws fewer leaves while it moves and all of them when it rests.
 
 ## How it works
 

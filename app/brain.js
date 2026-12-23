@@ -3,6 +3,7 @@
 const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
 const waiting = new Map(); let n = 0;
 worker.onmessage = ({ data }) => { const w = waiting.get(data.n); if (w) { waiting.delete(data.n); 'no' in data ? w[1](new Error(data.no)) : w[0](data.ok); } };
+worker.onerror = e => { e.preventDefault(); for (const w of waiting.values()) w[1](new Error('The planner stopped')); waiting.clear(); };
 export const ask = (job, args) => new Promise((yes, no) => { waiting.set(++n, [yes, no]); worker.postMessage({ n, job, ...args }); });
 
 const shelves = new Map();
@@ -11,8 +12,11 @@ export async function about(id) {
   const s = Math.floor(id / 100);
   if (!shelves.has(s)) shelves.set(s, fetch(new URL(`../data/ideas/${s}.json`, import.meta.url)).then(r => r.json()).catch(() => { shelves.delete(s); return []; }));
   const [say = '', line = '', pic = ''] = (await shelves.get(s))[id % 100] || [];
-  return { say, line, pic };
+  return { say, line: whole(line), pic };
 }
+
+/** The stored text stops after a set number of letters. Show it up to its last full sentence. */
+const whole = t => { if (!t || /[.!?…)"”]$/.test(t)) return t; const cut = t.match(/^.*[.!?](?=\s)/s); return cut && cut[0].length > 50 ? cut[0] : t.replace(/\s+\S*$/, '…'); };
 
 const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/';
 export function thumb(pic, w) {

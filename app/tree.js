@@ -42,7 +42,7 @@ const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 export class Tree {
   /** @param {HTMLCanvasElement} canvas @param {any} data */
   constructor(canvas, data, calm) {
-    this.c = canvas; this.d = data; this.calm = calm; this.grow = calm ? 9 : 0; this.t = 0;
+    this.c = canvas; this.d = data; this.calm = calm; this.grow = calm ? 9 : 0; this.t = 0; this.ease = 0; this.still = false; this.rest = 0;
     this.view = { k: 1, x: 0, y: 0 }; this.goto = { k: 1, x: 0, y: 0 }; this.speed = { k: 0, x: 0, y: 0 };
     this.hold = { x: 0, y: 0, dx: 0, dy: 0, vx: 0, vy: 0, tx: 0, ty: 0, on: false };
     this.lens = { x: 0, y: 0, tx: 0, ty: 0, s: 0, v: 0, to: 0 };
@@ -50,7 +50,7 @@ export class Tree {
     this.gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
     if (this.gl) this.#load();
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; });
-    canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.#load(); });
+    canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.dirty = true; this.#load(); });
   }
 
   /** How many leaves hang from every node, which sets how thick it is. */
@@ -104,12 +104,14 @@ export class Tree {
 
   /** Places the tree in a box of the page: {x, y, w, h} in px, trunk on the floor of it. */
   fit(W, H, box) {
-    this.W = W; this.H = H; this.dpr = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.75);
+    this.W = W; this.H = H; this.dpr = Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.75) * [1, .8, .62, .5][this.ease];
     const a = Math.round(W * this.dpr), b = Math.round(H * this.dpr); if (this.c.width !== a || this.c.height !== b) { this.c.width = a; this.c.height = b; }
     const S = Math.min(box.w / 2.62, box.h / 2.02); this.base = { S, x: box.x + box.w / 2 - .03 * S, y: box.y + box.h - S }; this.box = box; this.dirty = true;
   }
   get S() { return this.base.S * this.view.k; }
   get off() { const v = this.view, b = this.base, cx = this.box.x + this.box.w / 2, cy = this.box.y + this.box.h * .42; return [cx - (cx - b.x) * v.k - v.x * this.S, cy - (cy - b.y) * v.k + v.y * this.S]; }
+  /** Draws with less detail from now on: softer first, then fewer of the smallest leaves. */
+  lighter() { if (this.ease > 2) { this.still = true; this.dirty = true; return; } this.ease++; this.fit(this.W, this.H, this.box); }
   /** Where a leaf is right now, on the page. */
   at(i) {
     const S = this.S, [ox, oy] = this.off, w = this.d, X = w.x[i], Y = w.y[i], up = Math.max(Y + .7, 0), A = this.sway, h = this.hold; let x = X * S + ox, y = -Y * S + oy;
@@ -119,7 +121,7 @@ export class Tree {
   /** The lowest leaf of the crown above a place on the floor, on the page. */
   under(px) { const X = (px - this.base.x) / this.base.S, { x, y, n } = this.d; let low = 9; for (let i = 0; i < n; i += 2) if (Math.abs(x[i] - X) < .035 && y[i] < low) low = y[i]; return low === 9 ? null : this.base.y - low * this.base.S; }
   get reach() { return Math.min(this.W, this.H) * .2; }
-  get sway() { return this.calm ? 0 : 3.2; }
+  get sway() { return this.calm || this.still ? 0 : 3.2; }
 
   /** The best known leaf near a point. */
   pick(px, py, r = 16) {
@@ -145,13 +147,18 @@ export class Tree {
 
   draw() {
     const gl = this.gl; if (!gl || this.lost) { if (!gl && this.dirty) this.#plain(); return; }
+    const now = [this.S, ...this.off, this.hold.dx, this.hold.dy, this.lens.s, this.lens.s && this.lens.x, this.lens.s && this.lens.y, Math.min(2, this.grow)].map(q => q.toFixed(2)).join(); // a tree at rest is not printed twice
+    if (this.still || this.calm) { // a slow machine moves a light tree, and gets the full one back when it rests
+      const same = !this.dirty && now === this.printed; this.rest = same ? this.rest + 1 : 0; if (this.still && same && this.rest === 40) { this.ease = 0; this.fit(this.W, this.H, this.box); } else if (same) return; else if (this.still && !this.ease) { this.ease = 3; this.fit(this.W, this.H, this.box); }
+    }
+    this.printed = now; this.dirty = false;
     gl.viewport(0, 0, this.c.width, this.c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     const [ox, oy] = this.off, H = this.hold, L = this.lens;
     const set = u => { gl.uniform4f(u.uV, this.S, ox, oy, this.sway); gl.uniform2f(u.uR, this.W, this.H); gl.uniform1f(u.uT, this.t); gl.uniform1f(u.uGrow, this.grow); gl.uniform4f(u.uG, H.x, H.y, this.reach, 0); gl.uniform2f(u.uD, H.dx, H.dy); gl.uniform4f(u.uL, L.x, L.y, Math.min(110, this.W * .2), L.s * 2.6); };
     gl.useProgram(this.wood.p); set(this.wood.u); const [r, g, b] = this.ink, a = Math.min(.55, .22 * this.view.k);
-    gl.uniform4f(this.wood.u.uInk, r * a, g * a, b * a, a); gl.bindVertexArray(this.vt); gl.vertexAttrib3f(2, 0, 0, 0); if (this.grow > 1) gl.drawArrays(gl.LINES, 0, this.nt);
+    gl.uniform4f(this.wood.u.uInk, r * a, g * a, b * a, a); gl.bindVertexArray(this.vt); gl.vertexAttrib3f(2, 0, 0, 0); if (this.grow > 1 && this.ease < 3) gl.drawArrays(gl.LINES, 0, this.nt);
     const limbs = () => { gl.useProgram(this.wood.p); gl.uniform4f(this.wood.u.uInk, r, g, b, 1); gl.bindVertexArray(this.vr); gl.drawArrays(gl.TRIANGLES, 0, this.nr); };
-    gl.useProgram(this.leaf.p); set(this.leaf.u); gl.uniform1f(this.leaf.u.uDpr, this.dpr); gl.uniform1f(this.leaf.u.uSize, Math.max(1.35, this.S * .0062)); gl.uniform3fv(this.leaf.u.uC, this.dyes); gl.bindVertexArray(this.va); gl.drawArrays(gl.POINTS, 0, this.d.n - this.big);
+    gl.useProgram(this.leaf.p); set(this.leaf.u); gl.uniform1f(this.leaf.u.uDpr, this.dpr); gl.uniform1f(this.leaf.u.uSize, Math.max(1.35, this.S * .0062)); gl.uniform3fv(this.leaf.u.uC, this.dyes); gl.bindVertexArray(this.va); const few = this.d.n - this.big, cut = Math.floor(few * [0, 0, .25, .5][this.ease]); gl.drawArrays(gl.POINTS, cut, few - cut);
     limbs(); gl.useProgram(this.leaf.p); gl.bindVertexArray(this.va); gl.drawArrays(gl.POINTS, this.d.n - this.big, this.big);
   }
   /** Without a graphics card: one still print. */

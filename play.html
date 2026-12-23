@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pull a leaf: Skill Tree of Everything</title>
+<meta name="description" content="One tree with 115,000 ideas. Pull a leaf and its roots come out: what to learn first, in order, in the time you have.">
+<meta name="theme-color" content="#F6CFC8">
+<meta property="og:title" content="Skill Tree of Everything">
+<meta property="og:description" content="Pull a leaf. Its roots come out.">
+<meta property="og:image" content="https://amogh-code.github.io/skill-tree-of-everything/shots/tree.png">
+<link rel="icon" href="app/icon.svg">
+<link rel="preload" href="app/fonts/kumar-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<div id="boot" role="status">
+  <svg viewBox="0 0 200 200" aria-hidden="true"><path class="grow" d="M100 190C98 150 104 130 100 96M100 130C84 120 74 108 68 88M101 116C118 106 128 96 134 74" pathLength="1"/><g><circle cx="100" cy="66" r="27" fill="#B5172B"/><circle cx="58" cy="74" r="21" fill="#3C8D3A"/><circle cx="142" cy="60" r="21" fill="#F2B705"/><circle cx="76" cy="38" r="17" fill="#2B3A9B"/><circle cx="122" cy="30" r="17" fill="#D9337A"/></g></svg>
+  <p>Growing 115,000 leaves</p>
+  <button type="button" data-touch hidden>Try again</button>
+</div>
+<noscript><p style="padding:40px">This tree needs JavaScript to grow. Please turn it on and reload.</p></noscript>
+<main id="hero">
+  <canvas id="tree" tabindex="0" role="application" aria-label="The tree. Arrow keys move over the leaves, Enter pulls one."></canvas>
+  <canvas id="strings" aria-hidden="true"></canvas>
+  <div id="limbs"></div>
+  <header id="say">
+    <h1>Pull<br>a leaf.</h1>
+    <button id="whole" type="button" data-touch hidden>Whole tree</button>
+  </header>
+  <form id="find" role="search" autocomplete="off">
+    <input id="q" type="text" enterkeyhint="search" placeholder="or name one" aria-label="Name anything you want to learn" role="combobox" aria-expanded="false" aria-controls="hits" autocapitalize="off" spellcheck="false">
+    <ul id="hits" role="listbox" hidden></ul>
+  </form>
+  <div id="ripe"></div>
+  <svg id="hand" viewBox="0 0 60 70" aria-hidden="true"><path d="M20 34V10q0-7 6-7t6 7v17l15 4q7 2 6 10l-4 24H23L10 47q-4-7 2-9 4-1 8 4z" fill="#FFF8EE" stroke="#232C74" stroke-width="4" stroke-linejoin="round"/></svg>
+  <div id="tag" aria-live="polite" hidden></div>
+  <p id="keys"><kbd>/</kbd> name one <kbd>Tab</kbd> <kbd>&#8592;&#8593;&#8594;&#8595;</kbd> <kbd>Enter</kbd> pull</p>
+</main>
+
+<section id="route" hidden aria-label="Your route">
+  <canvas id="vine" tabindex="0" role="application" aria-label="Your route. Arrow keys climb, Enter opens an idea, minus and plus change the hours."></canvas>
+  <p id="say2" aria-live="polite" class="hush"></p>
+  <ol id="spots"></ol>
+  <div id="note" role="status" hidden><p></p><button type="button" data-touch hidden>Try again</button></div>
+  <header><h2 id="goal"></h2><button id="back" type="button" data-touch aria-label="Back to the tree">&#x2715;</button></header>
+  <div id="dial" role="slider" tabindex="0" aria-label="How much time you have" aria-valuemin="0" aria-valuemax="100">
+    <div class="read"><b id="hours"></b><span id="count"></span></div>
+    <div class="stem"><i class="grown"></i><i class="bead" data-solid></i></div>
+  </div>
+  <button id="forget" type="button" data-touch hidden></button>
+  <p id="keys2"><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> climb <kbd>Enter</kbd> open <kbd>-</kbd> <kbd>+</kbd> hours</p>
+</section>
+
+<dialog id="card" aria-labelledby="name">
+  <i id="grip" aria-hidden="true"></i>
+  <div class="bloom"><canvas id="frame" width="720" height="720"></canvas></div>
+  <div class="words">
+    <h3 id="name"></h3>
+    <p id="line"></p>
+    <div class="acts">
+      <button id="prev" type="button" data-touch aria-label="The idea before"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+      <button id="next" type="button" data-touch><span>Next</span><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      <button id="know" type="button" data-touch>I know this</button>
+    </div>
+    <p class="out"><a id="read" target="_blank" rel="noopener" hidden></a> <a id="photo" target="_blank" rel="noopener">Picture</a></p>
+  </div>
+  <button id="shut" type="button" data-touch aria-label="Close">&#x2715;</button>
+</dialog>
+
+<section id="end">
+  <now-you-know>
+    <p>You never need all of it. Eleven ideas answer almost a third of your whys about black holes.</p>
+    <p>Of 115,000 ideas, the one most others lean on is the organic compound: 1,033 need it.</p>
+    <p>Add up all the branches of a tree at any height and you get about the thickness of its trunk. Leonardo da Vinci noticed. This tree is drawn that way.</p>
+  </now-you-know>
+  <p class="more"><a href="how.html">How it works</a> <a href="index.html">What is this?</a></p>
+</section>
+<script type="module" src="app/main.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

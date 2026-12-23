@@ -2,83 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(location.hash.length>1||location.search)location.replace('play.html'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Skill Tree of Everything</title>
-<meta name="description" content="One tree with 115,000 ideas. Pull a leaf and its roots come out: what to learn first, in order, in the time you have.">
+<title>Skill Tree of Everything: what to learn first</title>
+<meta name="description" content="Every hard idea stands on easier ones. Name anything, and this tree shows you which ones, in order, in the time you have.">
+<meta name="author" content="Amogh Sai Krishnan">
 <meta name="theme-color" content="#F6CFC8">
 <meta property="og:title" content="Skill Tree of Everything">
-<meta property="og:description" content="Pull a leaf. Its roots come out.">
+<meta property="og:description" content="Every hard idea stands on easier ones. This tree shows you which.">
+<meta property="og:url" content="https://amogh-code.github.io/skill-tree-of-everything/">
 <meta property="og:image" content="https://amogh-code.github.io/skill-tree-of-everything/shots/tree.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="app/icon.svg">
 <link rel="preload" href="app/fonts/kumar-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app/style.css">
+<link rel="preload" href="app/fonts/mukta-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="start/start.css">
 </head>
 <body>
-<main id="hero">
-  <canvas id="tree" aria-hidden="true"></canvas>
-  <canvas id="strings" aria-hidden="true"></canvas>
-  <div id="limbs"></div>
-  <header id="say">
-    <h1>Pull<br>a leaf.</h1>
-    <button id="whole" type="button" data-touch hidden>Whole tree</button>
-  </header>
-  <form id="find" role="search" autocomplete="off">
-    <input id="q" type="text" enterkeyhint="search" placeholder="or name one" aria-label="Name anything you want to learn" role="combobox" aria-expanded="false" aria-controls="hits" autocapitalize="off" spellcheck="false">
-    <ul id="hits" role="listbox" hidden></ul>
-  </form>
-  <div id="ripe"></div>
-  <button id="tag" type="button" hidden></button>
+<a class="skip" id="skip" href="play.html">Skip</a>
+
+<header class="hero">
+  <div class="words">
+    <h1>Skill<br>Tree of<br>Everything</h1>
+    <p class="line">Every hard idea stands on easier ones. This tree shows you which.</p>
+    <a class="go" id="go" href="play.html?first" data-touch>Start</a>
+    <p class="keys">or press <kbd>Enter</kbd></p>
+    <ul class="facts"><li><b>2 min</b> to try</li><li><b>115,000</b> ideas</li><li><b>Free</b> no sign-up</li></ul>
+  </div>
+  <a class="view" href="play.html?first" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:820px)" srcset="start/hero-p.webp"><img src="start/hero.webp" alt="" width="1500" height="1240" fetchpriority="high"></picture></a>
+</header>
+
+<main>
+<section class="idea">
+  <div class="text">
+    <h2>What comes first?</h2>
+    <p>Learning goes up in steps. Miss one, and the next feels impossible.</p>
+  </div>
+  <div class="sort" id="sort">
+    <h3>Tap these in the order you would learn them.</h3>
+    <div class="trio">
+      <button type="button" data-n="2" data-touch><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><path d="M20 76c16-2 26-10 34-26s14-24 26-28"/><path class="hot" d="M30 74 72 26"/><circle class="dot" cx="52" cy="49" r="5"/></svg><span>Derivative</span></button>
+      <button type="button" data-n="0" data-touch><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><path d="M26 20v56h54"/><path class="hot" d="M32 68c14 0 12-30 24-30s10 12 20-10"/></svg><span>Graph</span></button>
+      <button type="button" data-n="1" data-touch><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><path d="M20 74h60V32z"/><path class="hot" d="M20 74 80 32"/></svg><span>Slope</span></button>
+    </div>
+    <p class="said" aria-live="polite">Calculus, in three steps.</p>
+    <button class="again" type="button" hidden data-touch>Try again</button>
+  </div>
+</section>
+
+<section class="take">
+  <p class="mark">Our take</p>
+  <p class="big">You are not bad at it. <span>You are missing a root.</span></p>
+  <p>Courses start at page one. We start at what you want, and dig down.</p>
+</section>
+
+<section class="do">
+  <h2>What you do</h2>
+  <ol class="rail">
+    <li><canvas data-scene="pull" width="640" height="560" role="img" aria-label="A hand pulls a leaf off a tree and a chain of roots comes out"></canvas><h3>Pull a leaf</h3></li>
+    <li><canvas data-scene="dial" width="640" height="560" role="img" aria-label="A dial turns and more ideas sprout on the vine"></canvas><h3>Say how long you have</h3></li>
+    <li><canvas data-scene="climb" width="640" height="560" role="img" aria-label="Ideas light up one by one, from the bottom to the top"></canvas><h3>Climb to it</h3></li>
+  </ol>
+</section>
+
+<section class="get">
+  <h2>You leave with a path</h2>
+  <p>General relativity in 11 ideas, roots first.</p>
+  <picture><source media="(max-width:820px)" srcset="start/path-p.webp"><img src="start/path.webp" alt="A vine of ten pictures, from differential geometry up to general relativity, for three hours" loading="lazy" width="1500" height="820"></picture>
+</section>
+
+<section class="know">
+  <div><h3>Real</h3><p>The order was learned from 37 open textbooks and tested against experts.</p></div>
+  <div><h3>Not perfect</h3><p>Some links are wrong, and the minutes are rough guesses.</p></div>
+  <div><h3>Curious?</h3><p><a href="how.html">How it works</a></p></div>
+</section>
 </main>
 
-<section id="route" hidden aria-label="Your route">
-  <canvas id="vine" aria-hidden="true"></canvas>
-  <ol id="spots"></ol>
-  <header><h2 id="goal"></h2><button id="back" type="button" data-touch aria-label="Back to the tree">&#x2715;</button></header>
-  <div id="dial" role="slider" tabindex="0" aria-label="How much time you have" aria-valuemin="0" aria-valuemax="100">
-    <div class="read"><b id="hours"></b><span id="count"></span></div>
-    <div class="stem"><i class="grown"></i><i class="bead" data-solid></i></div>
-  </div>
-  <button id="forget" type="button" data-touch hidden></button>
-</section>
-
-<dialog id="card" aria-labelledby="name">
-  <div class="bloom"><canvas id="frame" width="720" height="720"></canvas></div>
-  <div class="words">
-    <h3 id="name"></h3>
-    <p id="line"></p>
-    <div class="acts">
-      <button id="prev" type="button" data-touch aria-label="The idea before"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
-      <button id="next" type="button" data-touch><span>Next</span><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-      <button id="know" type="button" data-touch>I know this</button>
-    </div>
-    <p class="out"><a id="read" target="_blank" rel="noopener" hidden></a> <a id="photo" target="_blank" rel="noopener">Picture</a></p>
-  </div>
-  <button id="shut" type="button" data-touch aria-label="Close">&#x2715;</button>
-</dialog>
-
-<section id="end">
-  <now-you-know>
-    <p>You never need all of it. Eleven ideas answer almost a third of your whys about black holes.</p>
-    <p>Of 115,000 ideas, the one most others lean on is the organic compound: 1,033 need it.</p>
-    <p>Add up all the branches of a tree at any height and you get about the thickness of its trunk. Leonardo da Vinci noticed. This tree is drawn that way.</p>
-  </now-you-know>
-  <details>
-    <summary>How it knows</summary>
-    <p>It read 7 million Wikipedia articles, 37 open textbooks and three months of anonymous clicks from one article to the next. A small model, trained from scratch, learned from the textbooks which idea needs which.</p>
-    <p>Then picture someone who keeps asking &ldquo;but why?&rdquo;. The planner finds the ideas that leave them stuck least often in the minutes you have. That answer is exact, not a guess, for every bend in the dial.</p>
-    <p>It runs in your browser. Nothing you do here is sent to us.</p>
-  </details>
-  <details>
-    <summary>What it gets wrong</summary>
-    <p>On seven expert-made tests it had never seen, shown one real prerequisite and one false one, it picked the real one 78 to 94 times out of 100. So some links are wrong. History and art have no strict order, so those routes are looser than maths and science.</p>
-    <p>Minutes are a rough guess from article length, enough to get the idea and not to master it.</p>
-  </details>
-  <details>
-    <summary>Sources</summary>
-    <p>Text and links from <a href="https://en.wikipedia.org">Wikipedia</a> (CC BY-SA 4.0). Pictures from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, each linked to its author. Further reading on <a href="https://www.theask.club/nalanda">The Ask</a>. Teaching order from <a href="https://openstax.org">OpenStax</a> (CC BY 4.0) and <a href="https://github.com/metacademy/metacademy-content">Metacademy</a> (CC BY-SA 3.0). <a href="https://github.com/amogh-code/skill-tree-of-everything">Code and data</a>.</p>
-  </details>
-</section>
-<script type="module" src="app/main.js"></script>
+<footer class="end">
+  <h2>What did you always want to understand?</h2>
+  <a class="go" href="play.html?first" data-touch>Start</a>
+</footer>
+<a class="go float" href="play.html?first" data-touch aria-hidden="true" tabindex="-1">Start</a>
+<script type="module" src="start/start.js"></script>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>
 </html>
