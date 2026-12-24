@@ -54,7 +54,7 @@ export class Vine {
   }
 
   #touch() {
-    const c = this.c, at = e => { const q = c.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; };
+    const c = this.c, at = e => { const q = c.getBoundingClientRect(); const k = this.W / (q.width || 1); return [(e.clientX - q.left) * k, (e.clientY - q.top) * k]; };
     const pick = (x, y) => { let b = null, d = 1e9; for (const q of this.row) { const z = Math.hypot(q.x - x, q.y - y) - q.r; if (z < 10 && z < d) { d = z; b = q; } } return b; };
     c.addEventListener('pointerdown', e => { const [x, y] = at(e), b = pick(x, y); if (!b) return; c.setPointerCapture(e.pointerId); this.held = b; this.hx = x; this.hy = y; this.far = 0; this.dx = b.x - x; this.dy = b.y - y; this.hover = b.id; });
     c.addEventListener('pointermove', e => { const [x, y] = at(e); if (this.held) { this.far = Math.max(this.far, Math.hypot(x - this.hx, y - this.hy)); this.px = x + this.dx; this.py = y + this.dy; if (this.far > 5) this.drag = true; } else if (e.pointerType === 'mouse') { const b = pick(x, y); this.hover = b ? b.id : -1; c.style.cursor = b ? 'grab' : ''; } });

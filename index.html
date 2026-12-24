@@ -8,8 +8,8 @@
 <meta name="description" content="Every hard idea stands on easier ones. Name anything, and this tree shows you which ones, in order, in the time you have.">
 <meta name="author" content="Amogh Sai Krishnan">
 <meta name="theme-color" content="#F6CFC8">
-<meta property="og:title" content="Skill Tree of Everything">
-<meta property="og:description" content="Every hard idea stands on easier ones. This tree shows you which.">
+<meta property="og:title" content="Skill Tree of Everything: what to learn first">
+<meta property="og:description" content="Every hard idea stands on easier ones. Name anything, and this tree shows you which ones, in order, in the time you have.">
 <meta property="og:url" content="https://amogh-code.github.io/skill-tree-of-everything/">
 <meta property="og:image" content="https://amogh-code.github.io/skill-tree-of-everything/shots/tree.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,8 +18,12 @@
 <link rel="preload" href="app/fonts/mukta-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="start/start.css">
 </head>
-<body>
-<a class="skip" id="skip" href="play.html">Skip</a>
+<body class="p-index">
+<nav class="branch" aria-label="Pages">
+  <button class="twig" type="button" aria-expanded="false" aria-controls="leaves" aria-label="Other pages" data-touch><svg viewBox="0 0 48 48" aria-hidden="true"><path class="stem" d="M24 44C23 34 25 26 24 14"/><path class="l1" d="M24 30C10 32 6 24 6 16c10 0 17 4 18 14z"/><path class="l2" d="M24 22c0-10 6-16 18-17 0 11-6 18-18 17z"/></svg></button>
+  <div class="leaves" id="leaves"><a href="index.html" aria-current="page">The tree</a><a href="product.html">What you get</a><a href="about.html">Why it exists</a><a href="made.html">How it is made</a></div>
+  <a class="go small" href="play.html?first" data-touch>Start</a>
+</nav>
 
 <header class="hero">
   <div class="words">
@@ -29,7 +33,7 @@
     <p class="keys">or press <kbd>Enter</kbd></p>
     <ul class="facts"><li><b>2 min</b> to try</li><li><b>115,000</b> ideas</li><li><b>Free</b> no sign-up</li></ul>
   </div>
-  <a class="view" href="play.html?first" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:820px)" srcset="start/hero-p.webp"><img src="start/hero.webp" alt="" width="1500" height="1240" fetchpriority="high"></picture></a>
+  <a class="view" href="play.html?first" tabindex="-1" aria-hidden="true"><video data-film muted loop playsinline preload="metadata" poster="start/pull.webp" width="720" height="756" src="start/pull.mp4"></video></a>
 </header>
 
 <main>
@@ -50,31 +54,13 @@
   </div>
 </section>
 
-<section class="take">
-  <p class="mark">Our take</p>
-  <p class="big">You are not bad at it. <span>You are missing a root.</span></p>
-  <p>Courses start at page one. We start at what you want, and dig down.</p>
-</section>
-
-<section class="do">
-  <h2>What you do</h2>
-  <ol class="rail">
-    <li><canvas data-scene="pull" width="640" height="560" role="img" aria-label="A hand pulls a leaf off a tree and a chain of roots comes out"></canvas><h3>Pull a leaf</h3></li>
-    <li><canvas data-scene="dial" width="640" height="560" role="img" aria-label="A dial turns and more ideas sprout on the vine"></canvas><h3>Say how long you have</h3></li>
-    <li><canvas data-scene="climb" width="640" height="560" role="img" aria-label="Ideas light up one by one, from the bottom to the top"></canvas><h3>Climb to it</h3></li>
-  </ol>
-</section>
-
-<section class="get">
-  <h2>You leave with a path</h2>
-  <p>General relativity in 11 ideas, roots first.</p>
-  <picture><source media="(max-width:820px)" srcset="start/path-p.webp"><img src="start/path.webp" alt="A vine of ten pictures, from differential geometry up to general relativity, for three hours" loading="lazy" width="1500" height="820"></picture>
-</section>
-
-<section class="know">
-  <div><h3>Real</h3><p>The order was learned from 37 open textbooks and tested against experts.</p></div>
-  <div><h3>Not perfect</h3><p>Some links are wrong, and the minutes are rough guesses.</p></div>
-  <div><h3>Curious?</h3><p><a href="how.html">How it works</a></p></div>
+<section class="doors">
+  <h2>Look closer</h2>
+  <ul>
+    <li><a href="product.html" data-touch><span class="arch"><img src="start/shots/hole-p.webp" alt="" loading="lazy" width="624" height="674"></span><b>What you get</b></a></li>
+    <li><a href="about.html" data-touch><span class="arch"><img src="start/few.webp" alt="" loading="lazy" width="1400" height="1090"></span><b>Why it exists</b></a></li>
+    <li><a href="made.html" data-touch><span class="arch"><canvas data-fence="still" width="700" height="560"></canvas></span><b>How it is made</b></a></li>
+  </ul>
 </section>
 </main>
 
@@ -82,8 +68,8 @@
   <h2>What did you always want to understand?</h2>
   <a class="go" href="play.html?first" data-touch>Start</a>
 </footer>
-<a class="go float" href="play.html?first" data-touch aria-hidden="true" tabindex="-1">Start</a>
-<script type="module" src="start/start.js"></script>
+<script type="module" src="start/site.js"></script>
+<script type="module" src="start/home.js"></script>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>
 </html>

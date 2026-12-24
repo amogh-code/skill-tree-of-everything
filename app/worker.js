@@ -33,7 +33,7 @@ const jobs = {
     await ready(); const k = goal + '|' + known.join();
     if (k !== key) { const set = below(known.filter(i => i !== goal)); set.delete(goal); route = new Route(links, tree.eighths, goal, i => set.has(i)); key = k; }
     const r = route.cut(minutes);
-    return { goal, minutes: r.minutes, solid: r.solid, longest: route.longest, alone: route.p.join.length === 0, stops: r.stops.map(s => ({ ...s, name: names[s.id][0], subject: tree.subject[s.id] })) };
+    return { goal, minutes: r.minutes, solid: r.solid, longest: route.longest, alone: route.p.join.length === 0, looked: route.p.ids.length - 1, stops: r.stops.map(s => ({ ...s, name: names[s.id][0], subject: tree.subject[s.id] })) };
   },
 };
 onmessage = async ({ data }) => { try { postMessage({ n: data.n, ok: await jobs[data.job](data) }); } catch (e) { postMessage({ n: data.n, no: String(e) }); } };

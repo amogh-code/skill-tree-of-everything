@@ -2,7 +2,7 @@
 
 **Pull a leaf.** Its roots come out: what to learn first, in order, in the time you have.
 
-[Open it](https://amogh-code.github.io/skill-tree-of-everything/) or read [how it works](https://amogh-code.github.io/skill-tree-of-everything/how.html), with what is checked and what is not
+[Open it](https://amogh-code.github.io/skill-tree-of-everything/) or see [what you get](https://amogh-code.github.io/skill-tree-of-everything/product.html), [why it exists](https://amogh-code.github.io/skill-tree-of-everything/about.html) and [how it is made](https://amogh-code.github.io/skill-tree-of-everything/made.html)
 
 ![A tree with 115,000 leaves in 17 colours, printed like an Indian chintz](shots/tree.png)
 
@@ -10,7 +10,7 @@ One tree, 115,000 ideas, from addition to general relativity. Pull any leaf, or 
 
 There is no AI service behind it and no server. It all runs in your browser.
 
-`index.html` is the start page, `play.html` is the tree, `how.html` is the method. On a laptop: `/` names an idea, the arrow keys walk the tree and climb the vine, Enter pulls and opens, `-` and `+` change the hours, Esc goes back. On a phone: swipe the card to climb, drag it down to put it away. If frames come late, the tree draws fewer leaves while it moves and all of them when it rests.
+`index.html` is home, `product.html` shows what you get, `about.html` says why and what it cannot do, `made.html` shows the method, and `play.html` is the tree. `start/` holds what those pages share. The scripts in `tools/` film the real tree, take the screenshots and work out the numbers they show. On a laptop: `/` names an idea, the arrow keys walk the tree and climb the vine, Enter pulls and opens, `-` and `+` change the hours, Esc goes back. On a phone: swipe the card to climb, drag it down to put it away. If frames come late, the tree draws fewer leaves while it moves and all of them when it rests.
 
 ## How it works
 

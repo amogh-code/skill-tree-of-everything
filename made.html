@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How it is made: Skill Tree of Everything</title>
+<meta name="description" content="The planner running live, the fence it draws, where the data comes from, how it was tested and what each choice cost.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta name="theme-color" content="#F6CFC8">
+<meta property="og:title" content="How it is made: Skill Tree of Everything">
+<meta property="og:description" content="The planner running live, the fence it draws, where the data comes from, how it was tested and what each choice cost.">
+<meta property="og:url" content="https://amogh-code.github.io/skill-tree-of-everything/made.html">
+<meta property="og:image" content="https://amogh-code.github.io/skill-tree-of-everything/shots/tree.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app/icon.svg">
+<link rel="preload" href="app/fonts/kumar-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app/fonts/mukta-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="start/start.css">
+</head>
+<body class="p-made">
+<nav class="branch" aria-label="Pages">
+  <button class="twig" type="button" aria-expanded="false" aria-controls="leaves" aria-label="Other pages" data-touch><svg viewBox="0 0 48 48" aria-hidden="true"><path class="stem" d="M24 44C23 34 25 26 24 14"/><path class="l1" d="M24 30C10 32 6 24 6 16c10 0 17 4 18 14z"/><path class="l2" d="M24 22c0-10 6-16 18-17 0 11-6 18-18 17z"/></svg></button>
+  <div class="leaves" id="leaves"><a href="index.html">The tree</a><a href="product.html">What you get</a><a href="about.html">Why it exists</a><a href="made.html" aria-current="page">How it is made</a></div>
+  <a class="go small" href="play.html?first" data-touch>Start</a>
+</nav>
+
+<main>
+<section class="live" id="live">
+  <div class="text">
+    <h1>It never stops asking why.</h1>
+    <p class="ask">Pick one. The planner runs here, now, in your browser.</p>
+    <div class="picks"><button type="button" data-touch data-goal="Black hole">Black hole</button><button type="button" data-touch data-goal="Jazz">Jazz</button><button type="button" data-touch data-goal="Inflation">Inflation</button><button type="button" data-touch data-goal="DNA">DNA</button></div>
+    <p class="clock" aria-live="polite" id="clock"></p>
+  </div>
+  <div class="vineyard" id="yard"><p class="idle">Pick an idea</p></div>
+</section>
+
+<section class="fence">
+  <div class="text">
+    <h2>The hard part is a fence</h2>
+    <p>Learn what is inside. Every <b class="red">red thread</b> it cuts is a place you get stuck. The planner finds the fence that cuts least.</p>
+    <label class="hours"><output id="hrs">3 hours</output><input type="range" id="fenceIn" min="1" max="60" value="11" aria-label="Hours"></label>
+    <p class="why3"><b id="whys">29</b> of 100 whys answered</p>
+  </div>
+  <canvas id="fence" width="1000" height="1000" role="img" aria-label="Black hole in the middle, with ideas around it and a fence between the ones to learn and the rest"></canvas>
+</section>
+
+<section class="from">
+  <h2>7 million articles in</h2>
+  <div class="squares"><figure class="sq1"><i></i><figcaption><b>7,000,000</b> Wikipedia articles</figcaption></figure><figure class="sq2"><i></i><figcaption><b>115,000</b> are ideas, not people, places or films</figcaption></figure><figure class="sq3"><canvas width="560" height="560" id="web"></canvas><figcaption><b>964,563</b> threads: this one leans on that one</figcaption></figure></div>
+  <p class="small">The squares are to scale.</p>
+</section>
+
+<section class="book">
+  <h2>Textbooks taught it the order</h2>
+  <svg viewBox="0 -20 900 250" class="shelf" role="img" aria-label="An open row of pages. Slope appears early, derivative later, so slope comes first"></svg>
+  <p>If 37 open textbooks bring up slope before derivative, slope is the root. A small model learned that pattern, then did it for everything else.</p>
+</section>
+
+<section class="score">
+  <h2>Does it know what comes first?</h2>
+  <p>We showed it one real root and one false one. How often did it pick the real one, out of 100?</p>
+  <div class="bars">
+    <span>Precalculus</span><div style="--v:94.3;--r:86.9" data-n="94"><i></i></div>
+    <span>Geometry</span><div style="--v:93.2;--r:86.6" data-n="93"><i></i></div>
+    <span>Computer courses</span><div style="--v:87.1;--r:75.6" data-n="87"><i></i></div>
+    <span>Physics</span><div style="--v:86.8;--r:83" data-n="87"><i></i></div>
+    <span>Data mining</span><div style="--v:83.7;--r:80.6" data-n="84"><i></i></div>
+    <span>Language and AI lectures</span><div style="--v:80.1;--r:72.9" data-n="80"><i></i></div>
+    <span>Maths courses</span><div style="--v:78.3;--r:74.1" data-n="78"><i></i></div>
+  </div>
+  <p class="key"><i></i>an older published method, on the same pairs. Guessing gives 50.</p>
+
+  <div class="pair"><div><h3>Checked</h3><p>The order, on seven expert sets it never trained on.</p><p>The planner, against every possible answer on 250 small puzzles.</p></div><div class="no"><h3>Not checked</h3><p>Whether people learn faster.</p><p>History, art and everyday life: the expert sets are maths, science and computing.</p><p>We picked the best of five recipes on these same sets, so expect a little less.</p></div></div>
+</section>
+
+<section class="chose">
+  <h2>What we chose, and what it cost</h2>
+  <ul><li><b>Try every option, exactly</b><span>It only looks at the nearest 4,000 ideas</span></li><li><b>One source, so it covers everything</b><span>Wikipedia never says what to teach first. We had to learn that</span></li><li><b>Runs in your browser, no server</b><span>7 MB to download, once</span></li><li><b>Say the minutes</b><span>They are rough guesses</span></li><li><b>Live pictures from Wikimedia</b><span>One idea in four has none, so it gets a printed flower</span></li></ul>
+</section>
+
+<section class="dark tools">
+  <h2>Made with</h2>
+  <ul class="kit"><li><b>WebGL</b>draws 115,000 leaves and bends them</li><li><b>Web Worker</b>plans while the tree keeps moving</li><li><b>Python, NumPy, Numba</b>read the articles, trained the model</li><li><b>No libraries</b>in the page, and no AI service</li></ul>
+  <details><summary>Sources</summary><ul class="src">
+    <li><a href="https://en.wikipedia.org">Wikipedia</a> Words and links on every card, by its writers. CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org">Wikimedia Commons</a> Pictures. Each card links to its author</li>
+    <li><a href="https://dumps.wikimedia.org/other/clickstream/">Wikipedia clickstream</a> Three months of anonymous clicks. CC0</li>
+    <li><a href="https://openstax.org">OpenStax</a> 37 textbooks. CC BY 4.0</li>
+    <li><a href="https://github.com/metacademy/metacademy-content">Metacademy</a> Teaching order in machine learning. CC BY-SA 3.0</li>
+    <li><a href="https://www.theask.club/nalanda">The Ask</a> Further reading</li>
+    <li><a href="https://www.cs.cmu.edu/~ark/EMNLP-2015/proceedings/EMNLP/pdf/EMNLP193.pdf">Liang and others, 2015</a> The older method in the chart</li>
+    <li><a href="https://clgiles.ist.psu.edu/pubs/eaai18.pdf">Liang and others, 2018</a> Four of the expert sets</li>
+    <li><a href="https://arxiv.org/abs/1811.12181">Li and others, 2018</a> The lecture set</li>
+    <li><a href="https://collaborate.princeton.edu/en/publications/fast-parametric-maximum-flow-algorithm-and-applications/">Gallo, Grigoriadis and Tarjan, 1989</a> Why more time only ever adds ideas</li>
+    <li><a href="https://arxiv.org/abs/1105.2591">Eloy, 2011</a> Leonardo&rsquo;s rule, which shapes the branches</li>
+    <li><a href="https://github.com/amogh-code/skill-tree-of-everything">Code and data</a></li>
+  </ul></details>
+</section>
+</main>
+
+<footer class="end">
+  <h2>Now pull something.</h2>
+  <a class="go" href="play.html?first" data-touch>Start</a>
+</footer>
+<script type="module" src="start/site.js"></script>
+<script type="module" src="start/made.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

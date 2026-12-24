@@ -225,7 +225,7 @@ if (guide) { history.replaceState(null, '', location.pathname); addEventListener
 function ghost(b) { const t = (tree.t - 2.6) % 3.4; if (tree.t < 2.6) return null; const k = t < .5 ? 0 : t < 1.5 ? (1 - Math.cos((t - .5) * Math.PI)) / 2 : 0, on = t >= .5 && t < 1.5; return { on, x: b.hx + (small ? 34 : 60) * k, y: b.hy + 44 * k, show: t < .5 ? t * 2 : t < 1.9 ? 1 : Math.max(0, 1 - (t - 1.9) * 3), sx: on ? b.x : b.hx + (t < .5 ? (1 - t * 2) * 60 : 0), sy: on ? b.y : b.hy + (t < .5 ? (1 - t * 2) * 60 : 0) }; }
 
 // ---------- one clock for everything ----------
-let pace = 16, late = 0, since = performance.now(); const full = new URLSearchParams(location.search).has('full');
+let pace = 16, late = 0, since = performance.now(); const full = new URLSearchParams(location.search).has('full'); if (full) Object.assign(window, { tree, vine }); // for the scripts in tools
 /** Watches the clock. When frames keep coming late, everything is drawn with less detail, and at last the tree only moves when it is touched. */
 function watch(ms, now) {
   if (full || document.hidden || ms > 1000 || now - since < 900) return; pace += (ms - pace) * .15; late = pace > 21 ? late + ms : Math.max(0, late - ms * 2); if (late < 800) return;
